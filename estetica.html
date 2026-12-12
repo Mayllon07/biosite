@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aura Estética</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap">
+<script>(function(h){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;h.classList.add('p-js');setTimeout(function(){if(!h.classList.contains('p-ok'))h.classList.remove('p-js')},2500)})(document.documentElement)</script>
+<link rel="stylesheet" href="premium.css">
+<style>
+/* VOICE: calmo, cuidadoso, confiável. IDEA: a sala de atendimento, clara e em silêncio.
+   PICTURE: foto do atendimento recortada em arco. COLOUR: branco quente, cacau, rosé.
+   TYPE: Cormorant + Jost. LAYOUT: herói dividido, tratamentos com preço e duração, passos, chamada final. */
+:root{--fundo:#f8f4f1;--branco:#fffdfb;--cacau:#3b2a26;--suave:#7a6a64;--rose:#b7826b;--rose-claro:#ecdcd3;--linha:#e6dad2;
+  --display:"Cormorant",Georgia,serif;--texto:"Jost","Segoe UI",system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{background:var(--fundo);scroll-behavior:smooth}
+body{margin:0;background:var(--fundo);color:var(--cacau);font:16px/1.6 var(--texto);overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+.w{max-width:1200px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.exemplo{background:var(--cacau);color:#e9dcd5;font-size:13px;padding-top:env(safe-area-inset-top,0px)}
+.exemplo .w{display:flex;justify-content:space-between;gap:12px;padding-block:8px;flex-wrap:wrap}
+.exemplo a{color:#fff;font-weight:600;text-decoration:none}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:22px}
+.logo{font:600 30px/1 var(--display);letter-spacing:.02em;text-decoration:none}
+.logo span{font:500 12px var(--texto);letter-spacing:.22em;display:block;color:var(--rose);margin-top:2px}
+.nav ul{display:flex;gap:30px;list-style:none;margin:0;padding:0;font-size:15px}
+.nav ul a{text-decoration:none;color:var(--suave)}.nav ul a:hover{color:var(--cacau)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;border:0;font:500 16px var(--texto);text-decoration:none;cursor:pointer;transition:transform .25s,background .25s}
+.btn:hover{transform:translateY(-2px)}
+.bp{background:var(--cacau);color:#fff}.bp:hover{background:#2a1d1a}
+.bs{background:transparent;color:var(--cacau);box-shadow:inset 0 0 0 1px var(--cacau)}
+.btn svg{width:20px;height:20px}
+.heroi .w{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding-block:16px 64px}
+.chapeu{display:inline-flex;align-items:center;gap:10px;color:var(--rose);font-weight:500;font-size:15px}
+.chapeu::before{content:"";width:28px;height:1px;background:var(--rose)}
+h1{font:500 clamp(36px,4.2vw,54px)/1 var(--display);margin:16px 0 22px;text-wrap:balance}
+h1 em{color:var(--rose)}
+.heroi p{color:var(--suave);max-width:44ch;margin:0 0 32px}
+.acoes{display:flex;gap:12px;flex-wrap:wrap}
+.selos{display:flex;gap:28px;margin-top:40px;flex-wrap:wrap;font-size:14px;color:var(--suave)}
+.selos b{display:block;font:600 22px var(--display);color:var(--cacau)}
+.arco{position:relative;justify-self:end;width:100%;max-width:380px}
+.arco img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:35% 50%;border-radius:999px 999px 24px 24px;animation:surgir 1.2s cubic-bezier(.2,.8,.2,1) both}
+@keyframes surgir{from{clip-path:inset(100% 0 0 0 round 999px 999px 24px 24px)}to{clip-path:inset(0 0 0 0 round 999px 999px 24px 24px)}}
+.nota{position:absolute;left:-28px;bottom:42px;background:var(--branco);border-radius:20px;padding:16px 20px;box-shadow:0 24px 40px -20px rgba(59,42,38,.4);max-width:240px;font-size:14px;color:var(--suave)}
+.nota b{display:block;color:var(--cacau);font:600 20px var(--display)}
+section{padding-block:clamp(48px,6vw,84px)}
+h2{font:500 clamp(30px,3.6vw,44px)/1.05 var(--display);margin:0 0 14px;text-wrap:balance}
+.lead{color:var(--suave);max-width:54ch;margin:0 0 44px}
+.trat{background:var(--branco)}
+.grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card{border:1px solid var(--linha);border-radius:24px;padding:28px;display:grid;gap:10px;transition:border-color .3s,transform .3s}
+.card:hover{border-color:var(--rose);transform:translateY(-3px)}
+.card h3{margin:0;font:600 25px/1.05 var(--display)}
+.card p{margin:0;color:var(--suave);font-size:16px}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:14px;border-top:1px solid var(--linha);font-size:15px}
+.meta b{font:600 24px var(--display);font-variant-numeric:tabular-nums}
+.meta span{color:var(--suave)}
+.faixa{display:grid;grid-template-columns:1.2fr 1fr;gap:18px}
+.faixa img{width:100%;height:100%;min-height:300px;object-fit:cover;border-radius:24px}
+.passos{display:grid;gap:14px;align-content:center;background:var(--rose-claro);border-radius:24px;padding:36px}
+.passo{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
+.passo i{font:italic 500 34px/1 var(--display);color:var(--rose)}
+.passo b{display:block;font-weight:600}.passo span{color:var(--suave);font-size:15px}
+.final{text-align:center}
+.final .caixa{background:var(--cacau);color:#f4e9e3;border-radius:32px;padding:clamp(40px,6vw,72px) 24px;display:grid;justify-items:center;gap:6px}
+.final h2{color:#fff;max-width:18ch}
+.final p{margin:0 0 24px;color:#d8c6bd;max-width:46ch}
+.final .bp{background:var(--rose)}
+footer{padding-block:28px calc(28px + env(safe-area-inset-bottom,0px));font-size:14px;color:var(--suave)}
+footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.zap{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));width:60px;height:60px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;border:0;cursor:pointer;box-shadow:0 14px 30px -10px rgba(0,0,0,.4);z-index:8}
+.zap svg{width:30px;height:30px}
+.modal{position:fixed;inset:0;background:rgba(36,24,21,.55);display:grid;place-items:center;padding:20px;z-index:9}
+.modal div{background:var(--branco);border-radius:24px;padding:28px;max-width:420px;display:grid;gap:12px}
+.modal h3{margin:0;font:600 28px var(--display)}
+.modal blockquote{margin:0;background:#e7f7ec;border-radius:14px;padding:14px 16px;font-size:15px;color:#1f3d2b}
+.modal p{margin:0;color:var(--suave);font-size:15px}
+/* acabamento premium */
+:root{--p-acento:var(--rose);--p-intro-bg:var(--cacau);--p-intro-cor:#f4e9e3;--p-luz:rgba(183,130,107,.2);--p-raio:24px;--p-grao:.045;--p-intro-escala:2.4}
+.nav{position:sticky;top:0;z-index:7;transition:background .4s,box-shadow .4s}
+.nav.p-rolou{background:rgba(248,244,241,.88);box-shadow:0 0 0 100vmax rgba(248,244,241,.88);clip-path:inset(0 -100vmax -1px);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.heroi{position:relative;isolation:isolate}
+.heroi::before{content:"";position:absolute;z-index:-1;width:min(680px,95vw);aspect-ratio:1;right:0;top:-160px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(183,130,107,.32),rgba(236,220,211,.3) 38%,transparent 68%);animation:aura 12s ease-in-out infinite alternate}
+@keyframes aura{to{transform:translate(-70px,60px) scale(1.12)}}
+h1 em{font-style:italic}
+.arco::before{content:"";position:absolute;inset:-16px 16px 16px -16px;border:1px solid var(--rose);border-radius:999px 999px 30px 30px;opacity:.45;pointer-events:none}
+.letreiro{border-block:1px solid var(--linha);padding-block:24px;font:italic 500 clamp(26px,3vw,40px)/1 var(--display);color:var(--cacau);--vel:52s}
+.letreiro .p-trilha>*{margin-right:36px}
+.letreiro i{font-style:normal;color:var(--rose);font-size:.55em}
+.card{transition:border-color .45s,transform .6s cubic-bezier(.2,.8,.2,1),box-shadow .6s;background:var(--branco)}
+.card:hover{transform:translateY(-6px);box-shadow:0 34px 60px -40px rgba(59,42,38,.55)}
+.card h3{transition:color .4s}.card:hover h3{color:var(--rose)}
+.passo{transition:translate .5s cubic-bezier(.2,.8,.2,1)}.passo:hover{translate:8px 0}
+.final .caixa{position:relative;overflow:hidden;isolation:isolate}
+.final .caixa::before{content:"";position:absolute;inset:-60%;z-index:-1;background:conic-gradient(from 0deg,transparent 0 55%,rgba(183,130,107,.45) 70%,transparent 85%);animation:girar 16s linear infinite}
+.final .caixa::after{content:"";position:absolute;inset:1px;z-index:-1;border-radius:31px;background:var(--cacau)}
+@keyframes girar{to{transform:rotate(1turn)}}
+.final .p-eyebrow{color:#e0bfae}
+.zap::before{content:"";position:absolute;inset:0;border-radius:50%;animation:pulso 2.6s ease-out infinite}
+@keyframes pulso{from{box-shadow:0 0 0 0 rgba(37,211,102,.55)}to{box-shadow:0 0 0 22px rgba(37,211,102,0)}}
+@media (max-width:880px){
+  .nav ul{display:none}.nav .btn{display:none}
+  .arco::before{inset:-12px 12px 12px -12px}
+  .heroi .w,.faixa{grid-template-columns:minmax(0,1fr)}
+  .arco{justify-self:center;max-width:420px}
+  .nota{left:12px}
+  .grade{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="exemplo"><div class="w"><span>Site de exemplo · criado por Mayllon Araujo</span><a href="index.html">← Voltar à bio</a></div></div>
+
+<header class="w nav" data-fixo data-h>
+  <a class="logo" href="#">Aura<span>ESTÉTICA AVANÇADA</span></a>
+  <ul><li><a href="#tratamentos">Tratamentos</a></li><li><a href="#como">Como funciona</a></li><li><a href="#agendar">Agendar</a></li></ul>
+  <button class="btn bp" data-zap="Olá! Quero agendar uma avaliação.">Agendar avaliação</button>
+</header>
+
+<main>
+  <div class="heroi" data-heroi>
+    <div class="w">
+      <div>
+        <span class="chapeu" data-h>Estética facial e corporal</span>
+        <h1>Sua pele bem cuidada, <em>sem exageros</em>.</h1>
+        <p data-h>Tratamentos indicados depois de uma avaliação completa da sua pele. Você sai sabendo o que fazer, quantas sessões precisa e quanto vai investir.</p>
+        <div class="acoes" data-h>
+          <button class="btn bp" data-zap="Olá! Quero agendar uma avaliação de pele."><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.2 1.4Z"/></svg>Agendar avaliação</button>
+          <a class="btn bs" href="#tratamentos">Ver tratamentos</a>
+        </div>
+        <div class="selos" data-h><div><b>Avaliação</b>antes de qualquer procedimento</div><div><b>Produtos</b>com registro na Anvisa</div></div>
+      </div>
+      <div class="arco">
+        <img src="estetica-1.jpg" alt="Profissional aplicando máscara facial em uma cliente" data-px=".06" width="1400" height="933">
+        <div class="nota" data-h data-boia><b>Limpeza de pele profunda</b>Uma hora e meia de cuidado, com extração e máscara calmante.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="p-marquee letreiro" aria-hidden="true"><div class="p-trilha"><span>Limpeza de pele</span><i>✦</i><span>Peeling químico</span><i>✦</i><span>Microagulhamento</span><i>✦</i><span>Drenagem linfática</span><i>✦</i><span>Avaliação de pele</span><i>✦</i></div></div>
+
+  <section class="trat" id="tratamentos">
+    <div class="w">
+      <h2 data-n="Tratamentos">Tratamentos mais procurados</h2>
+      <p class="lead">Valores por sessão. O número de sessões é definido na avaliação, de acordo com a sua pele.</p>
+      <div class="grade">
+        <article class="card"><h3>Limpeza de pele</h3><p>Higienização, esfoliação, extração de cravos e máscara calmante.</p><div class="meta"><span>90 minutos</span><b>R$ 180</b></div></article>
+        <article class="card"><h3>Peeling químico</h3><p>Uniformiza o tom, suaviza manchas e marcas de acne.</p><div class="meta"><span>50 minutos</span><b>R$ 250</b></div></article>
+        <article class="card"><h3>Microagulhamento</h3><p>Estimula colágeno e melhora textura, poros e cicatrizes.</p><div class="meta"><span>60 minutos</span><b>R$ 390</b></div></article>
+        <article class="card"><h3>Drenagem linfática</h3><p>Reduz inchaço e retenção de líquido, com efeito relaxante.</p><div class="meta"><span>60 minutos</span><b>R$ 150</b></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="como">
+    <div class="w">
+      <h2 data-n="Atendimento">Como funciona o atendimento</h2>
+      <p class="lead">Do primeiro contato ao resultado, você sabe o que vai acontecer em cada etapa.</p>
+      <div class="faixa">
+        <img src="estetica-2.jpg" alt="Profissional de luvas fazendo tratamento facial" loading="lazy" width="1400" height="931">
+        <div class="passos">
+          <div class="passo"><i>1</i><div><b>Você chama no WhatsApp</b><span>Escolhemos juntos o melhor dia e horário.</span></div></div>
+          <div class="passo"><i>2</i><div><b>Avaliação da pele</b><span>Analisamos sua pele e montamos o plano de tratamento.</span></div></div>
+          <div class="passo"><i>3</i><div><b>Sessões e retorno</b><span>Acompanhamos a evolução com fotos a cada sessão.</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="final" id="agendar">
+    <div class="w">
+      <div class="caixa">
+        <h2 data-n="Agendamento">Agende sua avaliação ainda esta semana</h2>
+        <p>Atendimento de segunda a sábado. Responda pelo WhatsApp e reserve seu horário.</p>
+        <button class="btn bp" data-zap="Olá! Vi o site e quero agendar uma avaliação esta semana.">Chamar no WhatsApp</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="w"><span>Aura Estética · clínica fictícia para demonstração · Fotos: Unsplash</span><a href="index.html">Site criado por Mayllon Araujo</a></div></footer>
+<button class="zap" data-zap="Olá! Quero saber mais sobre os tratamentos." aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.2 1.4Z"/></svg></button>
+<div class="modal" id="modal" hidden><div role="dialog" aria-modal="true" aria-labelledby="mt"><h3 id="mt">Site de exemplo</h3><p>Num site de verdade, este botão abriria o WhatsApp da clínica já com a mensagem:</p><blockquote id="msg"></blockquote><button class="btn bp" id="fechar">Entendi</button></div></div>
+
+<script>
+{
+  const modal = document.getElementById('modal');
+  document.querySelectorAll('[data-zap]').forEach(b => b.addEventListener('click', () => {
+    document.getElementById('msg').textContent = b.dataset.zap; modal.hidden = false; document.getElementById('fechar').focus();
+  }));
+  const fechar = () => modal.hidden = true;
+  document.getElementById('fechar').addEventListener('click', fechar);
+  modal.addEventListener('click', e => { if (e.target === modal) fechar(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') fechar(); });
+}
+</script>
+<!--premium--><script>
+/* Acabamento premium compartilhado pelos 4 sites de exemplo. */
+(() => {
+  const H = document.documentElement;
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const anima = H.classList.contains('p-js');
+  const fino = matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  /* Rótulos numerados acima dos títulos */
+  $$('h2[data-n]').forEach((h, i) => {
+    const e = document.createElement('span');
+    e.className = 'p-eyebrow';
+    e.innerHTML = `<i>${String(i + 1).padStart(2, '0')}</i><span></span>`;
+    e.lastChild.textContent = h.dataset.n;
+    h.before(e);
+  });
+
+  /* Letreiros: repete o conteúdo até cobrir a tela, depois duplica para o loop */
+  $$('.p-trilha').forEach(t => {
+    const um = t.innerHTML;
+    let meio = um, n = 0;
+    while (t.scrollWidth < innerWidth * 1.2 && n++ < 10) { meio += um; t.innerHTML = meio; }
+    t.innerHTML = meio + meio;
+  });
+
+  /* Barra de leitura, menu fixo e parallax */
+  const barra = document.createElement('div');
+  barra.className = 'p-barra';
+  document.body.append(barra);
+  const nav = document.querySelector('[data-fixo]');
+  /* parallax só com mouse: no celular a rolagem por toque faz a foto tremer */
+  const px = anima ? $$('[data-px]') : [];
+  const comMouse = matchMedia('(hover: hover) and (pointer: fine)');
+  let fixo = false;
+  let pedido = false;
+  const rolar = () => {
+    pedido = false;
+    const max = H.scrollHeight - innerHeight;
+    barra.style.setProperty('--p', max > 0 ? (scrollY / max).toFixed(4) : 0);
+    /* margem entre ligar e desligar, para o menu não ficar alternando perto do topo */
+    if (nav && (fixo ? scrollY < 10 : scrollY > 60)) { fixo = !fixo; nav.classList.toggle('p-rolou', fixo); }
+    px.forEach(el => {
+      if (!comMouse.matches) { el.style.translate = ''; return; }
+      const r = el.parentElement.getBoundingClientRect();
+      if (r.bottom < -300 || r.top > innerHeight + 300) return;
+      el.style.translate = `0 ${((r.top + r.height / 2 - innerHeight / 2) * -el.dataset.px).toFixed(1)}px`;
+    });
+  };
+  addEventListener('scroll', () => { if (!pedido) { pedido = true; requestAnimationFrame(rolar); } }, { passive: true });
+  addEventListener('resize', rolar);
+  rolar();
+
+  if (!anima) return;
+  H.classList.add('p-ok');
+
+  /* Títulos: cada palavra numa máscara */
+  const dividir = el => {
+    let i = 0;
+    const andar = no => [...no.childNodes].forEach(n => {
+      if (n.nodeType === 1) return andar(n);
+      if (n.nodeType !== 3) return;
+      let t = n.textContent;
+      const pont = t.match(/^[.,!?;:…]+/), antes = n.previousSibling;
+      if (pont && antes && antes.nodeType === 1) {
+        const ult = [...antes.querySelectorAll('.p-w')].pop();
+        if (ult) { ult.textContent += pont[0]; t = t.slice(pont[0].length); }
+      }
+      const frag = document.createDocumentFragment();
+      t.split(/(\s+)/).forEach(p => {
+        if (!p) return;
+        if (/^\s+$/.test(p)) return frag.append(' ');
+        const m = document.createElement('span'), w = document.createElement('span');
+        m.className = 'p-m'; w.className = 'p-w'; w.style.setProperty('--i', i++); w.textContent = p;
+        m.append(w); frag.append(m);
+      });
+      n.replaceWith(frag);
+    });
+    andar(el);
+    el.classList.add('p-dividido');
+  };
+  const h1 = document.querySelector('h1');
+  if (h1) dividir(h1);
+  const h2s = $$('main h2');
+  h2s.forEach(dividir);
+
+  /* Entrada do topo em sequência */
+  $$('[data-h]').forEach((el, i) => el.style.setProperty('--hd', `${i * 110 + 380}ms`));
+
+  /* Revelar ao rolar */
+  const TXT = 'main .lead, .p-eyebrow, .card, .plano, .lista li, .passo, .info>div, .duvidas details, .grupo, .resumo, .perg>div, .abas, .final p, .caixa .btn, .combo p, .combo b, .combo .btn, .quiz #enviar';
+  const IMG = '.faixa>img, .fotos img, .quiz img, .combo>img';
+  const alvos = [];
+  const marcar = (sel, cls) => $$(sel).forEach(el => {
+    if (el.closest('[data-heroi]') || el.classList.contains('p-r')) return;
+    el.classList.add(cls); alvos.push(el);
+  });
+  marcar(TXT, 'p-r');
+  marcar(IMG, 'p-ri');
+  alvos.forEach(el => {
+    const irmaos = [...el.parentElement.children].filter(x => alvos.includes(x));
+    el.style.setProperty('--d', `${Math.min(irmaos.indexOf(el), 5) * 90}ms`);
+    /* depois de aparecer, libera o elemento para os efeitos de hover */
+    el.addEventListener('animationend', e => {
+      if (e.target === el && /p-(sobe|abre)/.test(e.animationName)) el.classList.remove('p-r', 'p-ri', 'p-in');
+    });
+  });
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('p-in'); io.unobserve(e.target); }
+  }), { rootMargin: '0px 0px -8% 0px', threshold: .12 });
+  [...alvos, ...h2s].forEach(el => io.observe(el));
+
+  /* Cortina com a marca */
+  const cortina = document.createElement('div');
+  cortina.className = 'p-intro';
+  cortina.setAttribute('aria-hidden', 'true');
+  cortina.innerHTML = '<div class="p-intro-m"><div class="logo"></div></div><i></i>';
+  const logo = document.querySelector('.logo');
+  if (logo) cortina.querySelector('.logo').innerHTML = logo.innerHTML;
+  document.body.append(cortina);
+  /* o nome cresce até o tamanho pedido, mas nunca passa de 80% da largura da tela */
+  const caixa = cortina.querySelector('.p-intro-m');
+  const alvo = parseFloat(getComputedStyle(H).getPropertyValue('--p-intro-escala')) || 1.8;
+  const ajustar = () => {
+    if (!caixa.isConnected || !caixa.offsetWidth) return;
+    /* usa a menor largura informada: janela, página, área visível e tela do aparelho */
+    const largura = Math.min(...[innerWidth, H.clientWidth, cortina.clientWidth, visualViewport && visualViewport.width, screen.width].filter(n => n > 0));
+    const escala = Math.max(.5, Math.min(alvo, (largura * .78) / caixa.offsetWidth));
+    caixa.style.scale = escala.toFixed(3);
+    cortina.querySelector('i').style.top = `calc(50% + ${Math.round(caixa.offsetHeight * escala / 2 + 14)}px)`;
+  };
+  ajustar();
+  /* mede de novo quando a fonte carrega ou a tela muda de tamanho */
+  if (window.ResizeObserver) { const ro = new ResizeObserver(ajustar); ro.observe(caixa); ro.observe(cortina); }
+  if (document.fonts) document.fonts.ready.then(ajustar);
+  addEventListener('resize', ajustar);
+  requestAnimationFrame(() => requestAnimationFrame(() => cortina.classList.add('p-a')));
+  setTimeout(() => { H.classList.add('p-pronto'); cortina.classList.add('p-sai'); }, 1050);
+  setTimeout(() => cortina.remove(), 2200);
+
+  if (!fino) return;
+
+  /* Cursor personalizado */
+  const ponto = document.createElement('div'), anel = document.createElement('div');
+  ponto.className = 'p-cursor'; anel.className = 'p-anel';
+  document.body.append(anel, ponto);
+  H.classList.add('p-cur', 'p-fora');
+  let x = 0, y = 0, ax = 0, ay = 0, viu = false;
+  addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    x = e.clientX; y = e.clientY;
+    if (!viu) { ax = x; ay = y; viu = true; }
+    H.classList.remove('p-fora');
+    ponto.style.translate = `${x}px ${y}px`;
+    H.classList.toggle('p-sobre', !!e.target.closest('a, button, summary'));
+    const c = e.target.closest('.card, .plano, .item, .grupo');
+    if (c) {
+      const r = c.getBoundingClientRect();
+      c.style.setProperty('--mx', `${e.clientX - r.left}px`);
+      c.style.setProperty('--my', `${e.clientY - r.top}px`);
+    }
+  }, { passive: true });
+  H.addEventListener('mouseleave', () => H.classList.add('p-fora'));
+  const seguir = () => {
+    ax += (x - ax) * .18; ay += (y - ay) * .18;
+    anel.style.translate = `${ax.toFixed(1)}px ${ay.toFixed(1)}px`;
+    requestAnimationFrame(seguir);
+  };
+  seguir();
+
+  /* Botões magnéticos */
+  $$('.btn, .zap').forEach(b => {
+    let r = null;
+    b.addEventListener('pointerenter', () => { r = b.getBoundingClientRect(); });
+    b.addEventListener('pointermove', e => {
+      if (!r) return;
+      b.style.translate = `${((e.clientX - r.left - r.width / 2) * .22).toFixed(1)}px ${((e.clientY - r.top - r.height / 2) * .32).toFixed(1)}px`;
+    });
+    b.addEventListener('pointerleave', () => { b.style.translate = ''; r = null; });
+  });
+})();
+</script><!--/premium-->
+</body>
+</html>

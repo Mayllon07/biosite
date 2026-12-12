@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Barbearia Fio &amp; Navalha</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap">
+<script>(function(h){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;h.classList.add('p-js');setTimeout(function(){if(!h.classList.contains('p-ok'))h.classList.remove('p-js')},2500)})(document.documentElement)</script>
+<link rel="stylesheet" href="premium.css">
+<style>
+/* VOICE: direto, masculino, confiante. IDEA: a tabela de preços pintada na parede da barbearia.
+   PICTURE: o salão com cadeiras de couro e luz quente. COLOUR: preto, giz, vermelho de poste de barbeiro.
+   TYPE: Big Shoulders Display + Inter. LAYOUT: herói de foto inteira, tabela de preços, agendamento que monta a mensagem. */
+:root{--preto:#111010;--carvao:#1c1b1a;--carvao-2:#262422;--giz:#f1ece4;--cinza:#a39c93;--vermelho:#c8322b;
+  --display:"Big Shoulders Display",Impact,sans-serif;--texto:"Inter","Segoe UI",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{background:var(--preto);scroll-behavior:smooth}
+body{margin:0;background:var(--preto);color:var(--giz);font:16px/1.6 var(--texto);overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--vermelho);outline-offset:3px}
+.w{max-width:1200px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.exemplo{background:#000;color:var(--cinza);font-size:13px;padding-top:env(safe-area-inset-top,0px)}
+.exemplo .w{display:flex;justify-content:space-between;gap:12px;padding-block:8px;flex-wrap:wrap}
+.exemplo a{color:#fff;font-weight:600;text-decoration:none}
+.heroi{position:relative;min-height:min(600px,78vh);display:flex;flex-direction:column;isolation:isolate}
+.heroi>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;animation:zoom 14s ease-out both}
+@keyframes zoom{from{transform:scale(1.12)}to{transform:none}}
+.heroi::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(17,16,16,.55) 0%,rgba(17,16,16,.35) 40%,rgba(17,16,16,.96) 100%)}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:20px}
+.logo{font:900 28px/.9 var(--display);text-transform:uppercase;text-decoration:none;letter-spacing:.02em}
+.logo span{color:var(--vermelho)}
+.nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;font-weight:500}
+.nav ul a{text-decoration:none;opacity:.85}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:4px;border:0;font:600 16px var(--texto);text-decoration:none;cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.bv{background:var(--vermelho);color:#fff}.bv:hover{background:#a92721}
+.bg{background:rgba(241,236,228,.1);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(241,236,228,.5)}
+.chamada{margin-top:auto;padding-bottom:48px}
+.chapeu{display:inline-block;background:var(--vermelho);color:#fff;font-weight:600;font-size:13px;padding:5px 12px;border-radius:3px}
+h1{font:900 clamp(46px,6vw,80px)/.9 var(--display);text-transform:uppercase;margin:18px 0 20px;max-width:10ch}
+.chamada p{font-size:16px;max-width:44ch;color:#d9d2c8;margin:0 0 28px}
+.acoes{display:flex;gap:12px;flex-wrap:wrap}
+section{padding-block:clamp(48px,6vw,84px)}
+h2{font:900 clamp(36px,4.4vw,56px)/.92 var(--display);text-transform:uppercase;margin:0 0 12px}
+.lead{color:var(--cinza);max-width:52ch;margin:0 0 40px}
+.tabela{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:start}
+.lista{list-style:none;margin:0;padding:0}
+.lista li{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;gap:12px;padding:18px 0;border-bottom:1px solid var(--carvao-2)}
+.lista b{font:700 24px/1 var(--display);text-transform:uppercase}
+.lista i{border-bottom:2px dotted #4a4642;transform:translateY(-6px)}
+.lista span{font:700 24px var(--display);color:var(--vermelho);font-variant-numeric:tabular-nums;white-space:nowrap}
+.lista small{grid-column:1/-1;color:var(--cinza);font-size:14px}
+.fotos{display:grid;gap:14px}
+.fotos img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:6px;filter:saturate(.85)}
+.agenda{background:var(--carvao)}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:28px;background:var(--carvao-2);border-radius:10px;padding:clamp(22px,4vw,40px)}
+.grupo{display:grid;gap:10px;align-content:start}
+.grupo>b{font:700 22px var(--display);text-transform:uppercase;letter-spacing:.02em}
+.opcoes{display:flex;flex-wrap:wrap;gap:8px}
+.opcoes button{min-height:44px;padding:0 16px;border-radius:4px;border:1.5px solid #46423e;background:transparent;color:var(--giz);font:500 15px var(--texto);cursor:pointer}
+.opcoes button[aria-pressed="true"]{background:var(--giz);color:var(--preto);border-color:var(--giz)}
+.resumo{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-top:1px solid #3a3734;padding-top:22px}
+.resumo p{margin:0;color:var(--cinza)}.resumo p b{color:#fff}
+.info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.info div{border-top:2px solid var(--vermelho);padding-top:16px}
+.info b{display:block;font:700 24px var(--display);text-transform:uppercase}
+.info span{color:var(--cinza)}
+footer{border-top:1px solid var(--carvao-2);padding-block:28px calc(28px + env(safe-area-inset-bottom,0px));font-size:14px;color:var(--cinza)}
+footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:grid;place-items:center;padding:20px;z-index:9}
+.modal>div{background:var(--carvao);border:1px solid #3a3734;border-radius:10px;padding:28px;max-width:440px;display:grid;gap:12px}
+.modal h3{margin:0;font:900 34px var(--display);text-transform:uppercase}
+.modal blockquote{margin:0;background:#0b2b1a;border-radius:8px;padding:14px 16px;color:#d8f5e2;font-size:15px;white-space:pre-line}
+.modal p{margin:0;color:var(--cinza);font-size:15px}
+/* acabamento premium */
+:root{--p-acento:var(--vermelho);--p-intro-bg:var(--preto);--p-intro-cor:var(--giz);--p-luz:rgba(200,50,43,.2);--p-raio:6px;--p-grao:.07;--p-intro-escala:2.6}
+.heroi{overflow:hidden}
+.heroi>img{inset:auto 0;top:-90px;height:calc(100% + 180px)}
+.rolar{position:absolute;right:max(24px,env(safe-area-inset-right,0px));bottom:52px;writing-mode:vertical-rl;display:flex;align-items:center;gap:14px;font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:#cfc7bc}
+.rolar::after{content:"";width:1px;height:70px;background:linear-gradient(var(--giz),transparent);transform-origin:top;animation:desce 2.2s cubic-bezier(.6,0,.2,1) infinite}
+@keyframes desce{0%{transform:scaleY(0)}50%{transform:scaleY(1);transform-origin:top}50.1%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.letreiro{background:var(--vermelho);color:#fff;padding-block:16px;font:900 clamp(28px,3.4vw,46px)/1 var(--display);text-transform:uppercase;--vel:34s}
+.letreiro .p-trilha>*{margin-right:30px}
+.letreiro i{font-style:normal;color:var(--preto);font-size:.6em}
+.lista li{transition:padding .5s cubic-bezier(.2,.8,.2,1),background .5s}
+.lista li:hover{padding-inline:14px;background:linear-gradient(90deg,rgba(200,50,43,.14),transparent 80%)}
+.lista b{transition:color .3s}.lista li:hover b{color:var(--vermelho)}
+.fotos img{filter:grayscale(.65) contrast(1.05);transition:filter .9s}
+.fotos img:hover{filter:none}
+.opcoes button{transition:background .3s,color .3s,border-color .3s,transform .2s}
+.opcoes button:hover{border-color:var(--giz)}
+.opcoes button:active{transform:scale(.95)}
+.info div{border-top:0;position:relative}
+.info div::before{content:"";position:absolute;left:0;top:0;width:100%;height:2px;background:var(--vermelho);transform-origin:0 50%;transition:transform 1.3s .25s cubic-bezier(.2,.8,.2,1)}
+.p-js .info div.p-r:not(.p-in)::before{transform:scaleX(0)}
+@media (max-width:860px){
+  .nav ul{display:none}
+  .rolar{display:none}
+  .tabela,.form{grid-template-columns:minmax(0,1fr)}
+  .fotos{grid-template-columns:1fr 1fr}
+  .info{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="exemplo"><div class="w"><span>Site de exemplo · criado por Mayllon Araujo</span><a href="index.html">← Voltar à bio</a></div></div>
+
+<header class="heroi" data-heroi>
+  <img src="barbearia-1.jpg" alt="" width="1400" height="930" data-px=".22">
+  <div class="w nav" data-h>
+    <a class="logo" href="#">Fio <span>&amp;</span> Navalha</a>
+    <ul><li><a href="#precos">Preços</a></li><li><a href="#agendar">Agendar</a></li><li><a href="#local">Endereço</a></li></ul>
+  </div>
+  <div class="w chamada">
+    <span class="chapeu" data-h>Atendimento com hora marcada</span>
+    <h1>Corte na régua, sem fila.</h1>
+    <p data-h>Escolha o serviço, o dia e o horário. Seu barbeiro já te espera com a cadeira pronta.</p>
+    <div class="acoes" data-h><a class="btn bv" href="#agendar">Agendar meu horário</a><a class="btn bg" href="#precos">Ver preços</a></div>
+  </div>
+  <span class="rolar" aria-hidden="true" data-h>Role</span>
+</header>
+<div class="p-marquee letreiro" aria-hidden="true"><div class="p-trilha"><span>Corte</span><i>✕</i><span>Barba</span><i>✕</i><span>Navalha</span><i>✕</i><span>Toalha quente</span><i>✕</i><span>Hora marcada</span><i>✕</i><span>Sobrancelha</span><i>✕</i></div></div>
+
+<main>
+  <section id="precos">
+    <div class="w tabela">
+      <div>
+        <h2 data-n="Preços">Tabela de preços</h2>
+        <p class="lead">Todos os serviços incluem lavagem e finalização com pomada.</p>
+        <ul class="lista">
+          <li><b>Corte</b><i></i><span>R$ 45</span><small>Máquina e tesoura, com acabamento na navalha.</small></li>
+          <li><b>Barba</b><i></i><span>R$ 35</span><small>Toalha quente, navalha e balm hidratante.</small></li>
+          <li><b>Corte + barba</b><i></i><span>R$ 70</span><small>O combo mais pedido da casa.</small></li>
+          <li><b>Pezinho</b><i></i><span>R$ 15</span><small>Acabamento entre um corte e outro.</small></li>
+          <li><b>Sobrancelha</b><i></i><span>R$ 15</span><small>Na navalha ou na pinça.</small></li>
+        </ul>
+      </div>
+      <div class="fotos">
+        <img src="barbearia-2.jpg" alt="Barbeiro fazendo a barba de um cliente com navalha" loading="lazy" width="1400" height="933">
+        <img src="barbearia-3.jpg" alt="Máquinas, tesoura, pente e produtos de barbearia sobre a bancada" loading="lazy" width="1400" height="933">
+      </div>
+    </div>
+  </section>
+
+  <section class="agenda" id="agendar">
+    <div class="w">
+      <h2 data-n="Agenda">Agende em 3 toques</h2>
+      <p class="lead">Escolha as opções e envie. A confirmação chega pelo WhatsApp.</p>
+      <div class="form">
+        <div class="grupo"><b>Serviço</b><div class="opcoes" data-g="servico"><button aria-pressed="true">Corte</button><button aria-pressed="false">Barba</button><button aria-pressed="false">Corte + barba</button><button aria-pressed="false">Pezinho</button></div></div>
+        <div class="grupo"><b>Dia</b><div class="opcoes" data-g="dia" id="dias"></div></div>
+        <div class="grupo"><b>Horário</b><div class="opcoes" data-g="hora"><button aria-pressed="false">09:00</button><button aria-pressed="true">10:30</button><button aria-pressed="false">14:00</button><button aria-pressed="false">16:30</button><button aria-pressed="false">18:00</button><button aria-pressed="false">19:30</button></div></div>
+        <div class="grupo"><b>Barbeiro</b><div class="opcoes" data-g="barbeiro"><button aria-pressed="true">Qualquer um</button><button aria-pressed="false">Barbeiro 1</button><button aria-pressed="false">Barbeiro 2</button></div></div>
+        <div class="resumo"><p id="resumo"></p><button class="btn bv" id="enviar">Enviar pelo WhatsApp</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="local">
+    <div class="w info">
+      <div><b>Endereço</b><span>Rua Exemplo, 45 · Centro</span></div>
+      <div><b>Horário</b><span>Terça a sábado, das 9h às 20h</span></div>
+      <div><b>Pagamento</b><span>Pix, débito, crédito e dinheiro</span></div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="w"><span>Fio &amp; Navalha · barbearia fictícia para demonstração · Fotos: Unsplash</span><a href="index.html">Site criado por Mayllon Araujo</a></div></footer>
+<div class="modal" id="modal" hidden><div role="dialog" aria-modal="true" aria-labelledby="mt"><h3 id="mt">Site de exemplo</h3><p>Num site de verdade, o cliente iria para o WhatsApp da barbearia com esta mensagem pronta:</p><blockquote id="msg"></blockquote><button class="btn bv" id="fechar">Entendi</button></div></div>
+
+<script>
+{
+  const nomes = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'], dias = document.getElementById('dias');
+  let d = new Date(), n = 0, html = '';
+  while (n < 5) { d.setDate(d.getDate() + 1); if (d.getDay() > 1) { html += `<button aria-pressed="${n === 0}">${nomes[d.getDay()]} ${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}</button>`; n++; } }
+  dias.innerHTML = html;
+  const escolha = g => document.querySelector(`[data-g="${g}"] [aria-pressed="true"]`).textContent;
+  const atualizar = () => document.getElementById('resumo').innerHTML =
+    `<b>${escolha('servico')}</b> · ${escolha('dia')} às ${escolha('hora')} · ${escolha('barbeiro')}`;
+  document.querySelectorAll('.opcoes').forEach(grupo => grupo.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    grupo.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); atualizar();
+  }));
+  atualizar();
+  const modal = document.getElementById('modal'), fechar = () => modal.hidden = true;
+  document.getElementById('enviar').addEventListener('click', () => {
+    document.getElementById('msg').textContent = `Olá! Quero agendar:\n${escolha('servico')}\n${escolha('dia')} às ${escolha('hora')}\nBarbeiro: ${escolha('barbeiro')}`;
+    modal.hidden = false; document.getElementById('fechar').focus();
+  });
+  document.getElementById('fechar').addEventListener('click', fechar);
+  modal.addEventListener('click', e => { if (e.target === modal) fechar(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') fechar(); });
+}
+</script>
+<!--premium--><script>
+/* Acabamento premium compartilhado pelos 4 sites de exemplo. */
+(() => {
+  const H = document.documentElement;
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const anima = H.classList.contains('p-js');
+  const fino = matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  /* Rótulos numerados acima dos títulos */
+  $$('h2[data-n]').forEach((h, i) => {
+    const e = document.createElement('span');
+    e.className = 'p-eyebrow';
+    e.innerHTML = `<i>${String(i + 1).padStart(2, '0')}</i><span></span>`;
+    e.lastChild.textContent = h.dataset.n;
+    h.before(e);
+  });
+
+  /* Letreiros: repete o conteúdo até cobrir a tela, depois duplica para o loop */
+  $$('.p-trilha').forEach(t => {
+    const um = t.innerHTML;
+    let meio = um, n = 0;
+    while (t.scrollWidth < innerWidth * 1.2 && n++ < 10) { meio += um; t.innerHTML = meio; }
+    t.innerHTML = meio + meio;
+  });
+
+  /* Barra de leitura, menu fixo e parallax */
+  const barra = document.createElement('div');
+  barra.className = 'p-barra';
+  document.body.append(barra);
+  const nav = document.querySelector('[data-fixo]');
+  /* parallax só com mouse: no celular a rolagem por toque faz a foto tremer */
+  const px = anima ? $$('[data-px]') : [];
+  const comMouse = matchMedia('(hover: hover) and (pointer: fine)');
+  let fixo = false;
+  let pedido = false;
+  const rolar = () => {
+    pedido = false;
+    const max = H.scrollHeight - innerHeight;
+    barra.style.setProperty('--p', max > 0 ? (scrollY / max).toFixed(4) : 0);
+    /* margem entre ligar e desligar, para o menu não ficar alternando perto do topo */
+    if (nav && (fixo ? scrollY < 10 : scrollY > 60)) { fixo = !fixo; nav.classList.toggle('p-rolou', fixo); }
+    px.forEach(el => {
+      if (!comMouse.matches) { el.style.translate = ''; return; }
+      const r = el.parentElement.getBoundingClientRect();
+      if (r.bottom < -300 || r.top > innerHeight + 300) return;
+      el.style.translate = `0 ${((r.top + r.height / 2 - innerHeight / 2) * -el.dataset.px).toFixed(1)}px`;
+    });
+  };
+  addEventListener('scroll', () => { if (!pedido) { pedido = true; requestAnimationFrame(rolar); } }, { passive: true });
+  addEventListener('resize', rolar);
+  rolar();
+
+  if (!anima) return;
+  H.classList.add('p-ok');
+
+  /* Títulos: cada palavra numa máscara */
+  const dividir = el => {
+    let i = 0;
+    const andar = no => [...no.childNodes].forEach(n => {
+      if (n.nodeType === 1) return andar(n);
+      if (n.nodeType !== 3) return;
+      let t = n.textContent;
+      const pont = t.match(/^[.,!?;:…]+/), antes = n.previousSibling;
+      if (pont && antes && antes.nodeType === 1) {
+        const ult = [...antes.querySelectorAll('.p-w')].pop();
+        if (ult) { ult.textContent += pont[0]; t = t.slice(pont[0].length); }
+      }
+      const frag = document.createDocumentFragment();
+      t.split(/(\s+)/).forEach(p => {
+        if (!p) return;
+        if (/^\s+$/.test(p)) return frag.append(' ');
+        const m = document.createElement('span'), w = document.createElement('span');
+        m.className = 'p-m'; w.className = 'p-w'; w.style.setProperty('--i', i++); w.textContent = p;
+        m.append(w); frag.append(m);
+      });
+      n.replaceWith(frag);
+    });
+    andar(el);
+    el.classList.add('p-dividido');
+  };
+  const h1 = document.querySelector('h1');
+  if (h1) dividir(h1);
+  const h2s = $$('main h2');
+  h2s.forEach(dividir);
+
+  /* Entrada do topo em sequência */
+  $$('[data-h]').forEach((el, i) => el.style.setProperty('--hd', `${i * 110 + 380}ms`));
+
+  /* Revelar ao rolar */
+  const TXT = 'main .lead, .p-eyebrow, .card, .plano, .lista li, .passo, .info>div, .duvidas details, .grupo, .resumo, .perg>div, .abas, .final p, .caixa .btn, .combo p, .combo b, .combo .btn, .quiz #enviar';
+  const IMG = '.faixa>img, .fotos img, .quiz img, .combo>img';
+  const alvos = [];
+  const marcar = (sel, cls) => $$(sel).forEach(el => {
+    if (el.closest('[data-heroi]') || el.classList.contains('p-r')) return;
+    el.classList.add(cls); alvos.push(el);
+  });
+  marcar(TXT, 'p-r');
+  marcar(IMG, 'p-ri');
+  alvos.forEach(el => {
+    const irmaos = [...el.parentElement.children].filter(x => alvos.includes(x));
+    el.style.setProperty('--d', `${Math.min(irmaos.indexOf(el), 5) * 90}ms`);
+    /* depois de aparecer, libera o elemento para os efeitos de hover */
+    el.addEventListener('animationend', e => {
+      if (e.target === el && /p-(sobe|abre)/.test(e.animationName)) el.classList.remove('p-r', 'p-ri', 'p-in');
+    });
+  });
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('p-in'); io.unobserve(e.target); }
+  }), { rootMargin: '0px 0px -8% 0px', threshold: .12 });
+  [...alvos, ...h2s].forEach(el => io.observe(el));
+
+  /* Cortina com a marca */
+  const cortina = document.createElement('div');
+  cortina.className = 'p-intro';
+  cortina.setAttribute('aria-hidden', 'true');
+  cortina.innerHTML = '<div class="p-intro-m"><div class="logo"></div></div><i></i>';
+  const logo = document.querySelector('.logo');
+  if (logo) cortina.querySelector('.logo').innerHTML = logo.innerHTML;
+  document.body.append(cortina);
+  /* o nome cresce até o tamanho pedido, mas nunca passa de 80% da largura da tela */
+  const caixa = cortina.querySelector('.p-intro-m');
+  const alvo = parseFloat(getComputedStyle(H).getPropertyValue('--p-intro-escala')) || 1.8;
+  const ajustar = () => {
+    if (!caixa.isConnected || !caixa.offsetWidth) return;
+    /* usa a menor largura informada: janela, página, área visível e tela do aparelho */
+    const largura = Math.min(...[innerWidth, H.clientWidth, cortina.clientWidth, visualViewport && visualViewport.width, screen.width].filter(n => n > 0));
+    const escala = Math.max(.5, Math.min(alvo, (largura * .78) / caixa.offsetWidth));
+    caixa.style.scale = escala.toFixed(3);
+    cortina.querySelector('i').style.top = `calc(50% + ${Math.round(caixa.offsetHeight * escala / 2 + 14)}px)`;
+  };
+  ajustar();
+  /* mede de novo quando a fonte carrega ou a tela muda de tamanho */
+  if (window.ResizeObserver) { const ro = new ResizeObserver(ajustar); ro.observe(caixa); ro.observe(cortina); }
+  if (document.fonts) document.fonts.ready.then(ajustar);
+  addEventListener('resize', ajustar);
+  requestAnimationFrame(() => requestAnimationFrame(() => cortina.classList.add('p-a')));
+  setTimeout(() => { H.classList.add('p-pronto'); cortina.classList.add('p-sai'); }, 1050);
+  setTimeout(() => cortina.remove(), 2200);
+
+  if (!fino) return;
+
+  /* Cursor personalizado */
+  const ponto = document.createElement('div'), anel = document.createElement('div');
+  ponto.className = 'p-cursor'; anel.className = 'p-anel';
+  document.body.append(anel, ponto);
+  H.classList.add('p-cur', 'p-fora');
+  let x = 0, y = 0, ax = 0, ay = 0, viu = false;
+  addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    x = e.clientX; y = e.clientY;
+    if (!viu) { ax = x; ay = y; viu = true; }
+    H.classList.remove('p-fora');
+    ponto.style.translate = `${x}px ${y}px`;
+    H.classList.toggle('p-sobre', !!e.target.closest('a, button, summary'));
+    const c = e.target.closest('.card, .plano, .item, .grupo');
+    if (c) {
+      const r = c.getBoundingClientRect();
+      c.style.setProperty('--mx', `${e.clientX - r.left}px`);
+      c.style.setProperty('--my', `${e.clientY - r.top}px`);
+    }
+  }, { passive: true });
+  H.addEventListener('mouseleave', () => H.classList.add('p-fora'));
+  const seguir = () => {
+    ax += (x - ax) * .18; ay += (y - ay) * .18;
+    anel.style.translate = `${ax.toFixed(1)}px ${ay.toFixed(1)}px`;
+    requestAnimationFrame(seguir);
+  };
+  seguir();
+
+  /* Botões magnéticos */
+  $$('.btn, .zap').forEach(b => {
+    let r = null;
+    b.addEventListener('pointerenter', () => { r = b.getBoundingClientRect(); });
+    b.addEventListener('pointermove', e => {
+      if (!r) return;
+      b.style.translate = `${((e.clientX - r.left - r.width / 2) * .22).toFixed(1)}px ${((e.clientY - r.top - r.height / 2) * .32).toFixed(1)}px`;
+    });
+    b.addEventListener('pointerleave', () => { b.style.translate = ''; r = null; });
+  });
+})();
+</script><!--/premium-->
+</body>
+</html>

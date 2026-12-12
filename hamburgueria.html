@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fumaça Burger</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
+<script>(function(h){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;h.classList.add('p-js');setTimeout(function(){if(!h.classList.contains('p-ok'))h.classList.remove('p-js')},2500)})(document.documentElement)</script>
+<link rel="stylesheet" href="premium.css">
+<style>
+/* VOICE: com fome, divertido, rápido. IDEA: a comanda da chapa.
+   PICTURE: o burger duplo em close. COLOUR: mostarda, preto tostado, ketchup.
+   TYPE: Bowlby One + DM Sans. LAYOUT: herói mostarda com a foto inclinada, cardápio que vira pedido, sacola fixa. */
+:root{--mostarda:#ffc229;--tostado:#1a1411;--ketchup:#e4412b;--pao:#fff6e3;--suave:#6b5a4f;--linha:#efe0c2;
+  --display:"Bowlby One",Impact,sans-serif;--texto:"DM Sans","Segoe UI",system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{background:var(--mostarda);scroll-behavior:smooth}
+body{margin:0;background:var(--pao);color:var(--tostado);font:16px/1.55 var(--texto);overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--tostado);outline-offset:3px}
+.w{max-width:1200px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.exemplo{background:var(--tostado);color:#d9cbb8;font-size:13px;padding-top:env(safe-area-inset-top,0px)}
+.exemplo .w{display:flex;justify-content:space-between;gap:12px;padding-block:8px;flex-wrap:wrap}
+.exemplo a{color:var(--mostarda);font-weight:700;text-decoration:none}
+.heroi{background:var(--mostarda);overflow:hidden}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:18px}
+.logo{font:30px/1 var(--display);text-decoration:none}
+.logo span{color:var(--ketchup)}
+.selo{background:var(--tostado);color:var(--mostarda);font-weight:700;font-size:14px;padding:8px 14px;border-radius:999px}
+.palco{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding-block:12px 56px}
+h1{font:clamp(36px,4.4vw,60px)/.95 var(--display);margin:0 0 20px;text-transform:uppercase}
+h1 span{color:var(--ketchup)}
+.palco p{font-size:17px;max-width:40ch;margin:0 0 28px;font-weight:500}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:14px;border:0;font:700 17px var(--texto);text-decoration:none;cursor:pointer;transition:transform .2s}
+.btn:hover{transform:translateY(-2px) rotate(-1deg)}
+.bt{background:var(--tostado);color:#fff}.bk{background:var(--ketchup);color:#fff}
+.foto{position:relative;width:100%;max-width:420px;justify-self:center}
+.foto img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:36px;transform:rotate(3deg);box-shadow:14px 14px 0 var(--tostado);animation:cair .9s cubic-bezier(.2,1.4,.4,1) backwards;transition:transform .7s cubic-bezier(.2,.8,.2,1),box-shadow .7s}
+@keyframes cair{from{transform:translateY(-40px) rotate(-6deg);opacity:0}to{transform:rotate(3deg);opacity:1}}
+.preco-tag{position:absolute;left:-14px;top:22px;width:92px;height:92px;border-radius:50%;background:var(--ketchup);color:#fff;display:grid;place-items:center;text-align:center;font:18px/1 var(--display);transform:rotate(-12deg)}
+.preco-tag small{display:block;font:700 12px var(--texto);margin-bottom:4px}
+section{padding-block:clamp(44px,6vw,80px)}
+h2{font:clamp(32px,4vw,52px)/.98 var(--display);margin:0 0 12px;text-transform:uppercase}
+.lead{color:var(--suave);max-width:50ch;margin:0 0 32px;font-size:17px}
+.abas{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.abas button{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--tostado);background:transparent;font:700 15px var(--texto);cursor:pointer;color:var(--tostado)}
+.abas button[aria-selected="true"]{background:var(--tostado);color:var(--mostarda)}
+.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.item{display:grid;grid-template-columns:1fr auto;gap:6px 16px;background:#fff;border:2px solid var(--linha);border-radius:20px;padding:20px}
+.item h3{margin:0;font:700 20px var(--texto)}
+.item p{margin:0;color:var(--suave);font-size:15px;grid-column:1}
+.item .v{font:22px var(--display);font-variant-numeric:tabular-nums;white-space:nowrap}
+.add{grid-column:2;grid-row:2;align-self:end;width:48px;height:48px;border-radius:14px;border:0;background:var(--mostarda);font:700 26px/1 var(--texto);cursor:pointer;color:var(--tostado)}
+.add:active{transform:scale(.92)}
+.combo{display:grid;grid-template-columns:1fr 1fr;gap:0;background:var(--tostado);color:#fff;border-radius:28px;overflow:hidden}
+.combo img{width:100%;height:100%;min-height:320px;object-fit:cover;object-position:30% 85%}
+.combo div{padding:clamp(28px,4vw,52px);display:grid;align-content:center;gap:10px}
+.combo h2{color:var(--mostarda)}
+.combo p{margin:0 0 14px;color:#d9cbb8;font-size:17px}
+.combo b{font:36px var(--display)}
+.sacola{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translate(-50%,160%);width:min(560px,calc(100% - 32px));background:var(--tostado);color:#fff;border-radius:18px;padding:12px 12px 12px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;z-index:8;transition:transform .45s cubic-bezier(.2,1.2,.4,1);box-shadow:0 18px 40px -12px rgba(0,0,0,.5)}
+.sacola.vis{transform:translate(-50%,0)}
+.sacola span{font-size:14px;color:#d9cbb8}.sacola b{display:block;font:22px var(--display);color:#fff}
+footer{background:var(--tostado);color:#bfae98;font-size:14px;padding-block:28px calc(96px + env(safe-area-inset-bottom,0px))}
+footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.modal{position:fixed;inset:0;background:rgba(26,20,17,.6);display:grid;place-items:center;padding:20px;z-index:9}
+.modal>div{background:var(--pao);border-radius:24px;padding:28px;max-width:440px;display:grid;gap:12px}
+.modal h3{margin:0;font:30px var(--display);text-transform:uppercase}
+.modal blockquote{margin:0;background:#e7f7ec;border-radius:14px;padding:14px 16px;font-size:15px;white-space:pre-line;color:#1f3d2b}
+.modal p{margin:0;color:var(--suave);font-size:15px}
+/* acabamento premium */
+:root{--p-acento:var(--ketchup);--p-intro-bg:var(--mostarda);--p-intro-cor:var(--tostado);--p-luz:rgba(255,194,41,.4);--p-raio:24px;--p-grao:.05;--p-intro-escala:2.8}
+.palco{position:relative;isolation:isolate}
+.palco::before{content:"FUMAÇA";position:absolute;z-index:-1;right:-3%;bottom:-4%;font:clamp(110px,17vw,250px)/1 var(--display);color:transparent;-webkit-text-stroke:2px rgba(26,20,17,.13);pointer-events:none;white-space:nowrap}
+.foto:hover img{transform:rotate(0) scale(1.03);box-shadow:20px 20px 0 var(--tostado)}
+.preco-tag{animation:ginga 3.4s ease-in-out infinite}
+@keyframes ginga{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(-3deg) scale(1.08)}}
+.letreiro{position:relative;z-index:2;width:108%;margin:-28px 0 0 -4%;rotate:-2deg;background:var(--ketchup);color:var(--mostarda);padding-block:16px;font:clamp(24px,3vw,38px)/1 var(--display);text-transform:uppercase;box-shadow:0 10px 0 var(--tostado);--vel:30s}
+.letreiro .p-trilha>*{margin-right:28px}
+.letreiro i{font-style:normal;color:#fff}
+.abas button{transition:background .3s,color .3s,transform .2s}
+.abas button:active{transform:scale(.95)}
+.menu .item{animation:p-sobe .6s calc(var(--k,0) * 70ms) cubic-bezier(.2,.8,.2,1) both}
+.item{transition:transform .5s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .5s}
+.item:hover{transform:translateY(-4px) rotate(-.4deg);border-color:var(--mostarda);box-shadow:6px 6px 0 var(--tostado)}
+.add{transition:transform .35s cubic-bezier(.2,1.4,.4,1),background .3s,color .3s}
+.add:hover{transform:rotate(90deg);background:var(--ketchup);color:#fff}
+.sacola.pulsa b{animation:pula .5s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pula{40%{transform:scale(1.22)}}
+.sacola b{transform-origin:0 50%}
+.combo>img{--p-raio:0px;transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}
+.combo:hover>img{transform:scale(1.05)}
+@media (max-width:860px){
+  .palco,.combo{grid-template-columns:minmax(0,1fr)}
+  .combo img{height:auto;min-height:0;aspect-ratio:4/3}
+  .foto{max-width:340px;justify-self:center;width:100%}
+  .menu{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="exemplo"><div class="w"><span>Site de exemplo · criado por Mayllon Araujo</span><a href="index.html">← Voltar à bio</a></div></div>
+
+<header class="heroi" data-heroi>
+  <div class="w nav" data-h><a class="logo" href="#">FUMAÇA<span>.</span></a><span class="selo">Delivery até 23h</span></div>
+  <div class="w palco">
+    <div>
+      <h1>Smash na chapa, <span>direto</span> pra sua casa.</h1>
+      <p data-h>Blend de 90 g prensado na hora, queijo derretendo e pão brioche selado na manteiga. Monte seu pedido e mande no WhatsApp.</p>
+      <div data-h><a class="btn bt" href="#cardapio">Montar meu pedido</a></div>
+    </div>
+    <div class="foto">
+      <img src="burger-1.jpg" alt="Hambúrguer duplo com queijo, alface, tomate e molho" width="1400" height="1163" data-px=".07">
+      <div class="preco-tag"><div><small>DUPLO A PARTIR DE</small>R$ 32</div></div>
+    </div>
+  </div>
+</header>
+<div class="p-marquee letreiro" aria-hidden="true"><div class="p-trilha"><span>Smash na chapa</span><i>✶</i><span>Pão brioche</span><i>✶</i><span>Cheddar duplo</span><i>✶</i><span>Batata crocante</span><i>✶</i><span>Delivery até 23h</span><i>✶</i></div></div>
+
+<main>
+  <section id="cardapio">
+    <div class="w">
+      <h2 data-n="Cardápio">Cardápio</h2>
+      <p class="lead">Toque no + para colocar na sacola. Os burgers vêm com pão brioche.</p>
+      <div class="abas" role="tablist"><button role="tab" aria-selected="true" data-c="burgers">Burgers</button><button role="tab" aria-selected="false" data-c="porcoes">Porções</button><button role="tab" aria-selected="false" data-c="bebidas">Bebidas</button></div>
+      <div class="menu" id="menu" role="tabpanel"></div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="w combo">
+      <img src="burger-2.jpg" alt="Dois hambúrgueres sobre tábua de madeira" loading="lazy" width="1400" height="1750">
+      <div>
+        <h2 data-n="Combo">Combo da casa</h2>
+        <p>2 smash duplos, batata média e 2 refrigerantes em lata. Dá para dois com fome.</p>
+        <b>R$ 79</b>
+        <div><button class="btn bk" id="combo">Adicionar o combo</button></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="w"><span>Fumaça Burger · hamburgueria fictícia para demonstração · Fotos: Unsplash</span><a href="index.html">Site criado por Mayllon Araujo</a></div></footer>
+<div class="sacola" id="sacola" aria-live="polite"><div><span id="itens"></span><b id="total"></b></div><button class="btn bk" id="pedir">Pedir no WhatsApp</button></div>
+<div class="modal" id="modal" hidden><div role="dialog" aria-modal="true" aria-labelledby="mt"><h3 id="mt">Site de exemplo</h3><p>Num site de verdade, o pedido iria direto para o WhatsApp da hamburgueria:</p><blockquote id="msg"></blockquote><button class="btn bt" id="fechar">Entendi</button></div></div>
+
+<script>
+{
+  const menu = {
+    burgers: [['Smash clássico', 'Blend 90 g, queijo prato e molho da casa.', 24], ['Smash duplo', 'Dois blends, cheddar duplo e cebola caramelizada.', 32], ['Bacon crocante', 'Duplo com bacon, cheddar e maionese defumada.', 36], ['Fumaça vegetariano', 'Burger de grão-de-bico, queijo coalho e rúcula.', 30]],
+    porcoes: [['Batata frita', 'Porção média com sal e alecrim.', 16], ['Batata com cheddar e bacon', 'Porção média coberta.', 24], ['Onion rings', '12 anéis de cebola empanados.', 19]],
+    bebidas: [['Refrigerante lata', '350 ml.', 7], ['Milkshake de Ovomaltine', '400 ml.', 19], ['Suco natural', 'Laranja, maracujá ou abacaxi com hortelã.', 10]]
+  };
+  const real = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+  const pedido = new Map(), el = document.getElementById('menu');
+  const mostrar = c => el.innerHTML = menu[c].map(([n, d, v], k) =>
+    `<div class="item" style="--k:${k}"><h3>${n}</h3><span class="v">${real(v)}</span><p>${d}</p><button class="add" data-n="${n}" data-v="${v}" aria-label="Adicionar ${n}">+</button></div>`).join('');
+  const atualizar = () => {
+    let q = 0, t = 0; pedido.forEach(([n, v]) => { q += n; t += n * v; });
+    document.getElementById('itens').textContent = `${q} ${q > 1 ? 'itens' : 'item'} na sacola`;
+    document.getElementById('total').textContent = real(t);
+    document.getElementById('sacola').classList.toggle('vis', q > 0);
+  };
+  const somar = (nome, v) => {
+    const a = pedido.get(nome) || [0, v]; a[0]++; pedido.set(nome, a); atualizar();
+    const s = document.getElementById('sacola'); s.classList.remove('pulsa'); void s.offsetWidth; s.classList.add('pulsa');
+  };
+  el.addEventListener('click', e => { const b = e.target.closest('.add'); if (b) somar(b.dataset.n, +b.dataset.v); });
+  document.getElementById('combo').addEventListener('click', () => somar('Combo da casa', 79));
+  document.querySelectorAll('.abas button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.abas button').forEach(x => x.setAttribute('aria-selected', x === b)); mostrar(b.dataset.c);
+  }));
+  mostrar('burgers');
+  const modal = document.getElementById('modal'), fechar = () => modal.hidden = true;
+  document.getElementById('pedir').addEventListener('click', () => {
+    let linhas = [], t = 0; pedido.forEach(([n, v], nome) => { linhas.push(`${n}x ${nome}`); t += n * v; });
+    document.getElementById('msg').textContent = `Olá! Quero pedir:\n${linhas.join('\n')}\nTotal: ${real(t)}`;
+    modal.hidden = false; document.getElementById('fechar').focus();
+  });
+  document.getElementById('fechar').addEventListener('click', fechar);
+  modal.addEventListener('click', e => { if (e.target === modal) fechar(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') fechar(); });
+}
+</script>
+<!--premium--><script>
+/* Acabamento premium compartilhado pelos 4 sites de exemplo. */
+(() => {
+  const H = document.documentElement;
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const anima = H.classList.contains('p-js');
+  const fino = matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  /* Rótulos numerados acima dos títulos */
+  $$('h2[data-n]').forEach((h, i) => {
+    const e = document.createElement('span');
+    e.className = 'p-eyebrow';
+    e.innerHTML = `<i>${String(i + 1).padStart(2, '0')}</i><span></span>`;
+    e.lastChild.textContent = h.dataset.n;
+    h.before(e);
+  });
+
+  /* Letreiros: repete o conteúdo até cobrir a tela, depois duplica para o loop */
+  $$('.p-trilha').forEach(t => {
+    const um = t.innerHTML;
+    let meio = um, n = 0;
+    while (t.scrollWidth < innerWidth * 1.2 && n++ < 10) { meio += um; t.innerHTML = meio; }
+    t.innerHTML = meio + meio;
+  });
+
+  /* Barra de leitura, menu fixo e parallax */
+  const barra = document.createElement('div');
+  barra.className = 'p-barra';
+  document.body.append(barra);
+  const nav = document.querySelector('[data-fixo]');
+  /* parallax só com mouse: no celular a rolagem por toque faz a foto tremer */
+  const px = anima ? $$('[data-px]') : [];
+  const comMouse = matchMedia('(hover: hover) and (pointer: fine)');
+  let fixo = false;
+  let pedido = false;
+  const rolar = () => {
+    pedido = false;
+    const max = H.scrollHeight - innerHeight;
+    barra.style.setProperty('--p', max > 0 ? (scrollY / max).toFixed(4) : 0);
+    /* margem entre ligar e desligar, para o menu não ficar alternando perto do topo */
+    if (nav && (fixo ? scrollY < 10 : scrollY > 60)) { fixo = !fixo; nav.classList.toggle('p-rolou', fixo); }
+    px.forEach(el => {
+      if (!comMouse.matches) { el.style.translate = ''; return; }
+      const r = el.parentElement.getBoundingClientRect();
+      if (r.bottom < -300 || r.top > innerHeight + 300) return;
+      el.style.translate = `0 ${((r.top + r.height / 2 - innerHeight / 2) * -el.dataset.px).toFixed(1)}px`;
+    });
+  };
+  addEventListener('scroll', () => { if (!pedido) { pedido = true; requestAnimationFrame(rolar); } }, { passive: true });
+  addEventListener('resize', rolar);
+  rolar();
+
+  if (!anima) return;
+  H.classList.add('p-ok');
+
+  /* Títulos: cada palavra numa máscara */
+  const dividir = el => {
+    let i = 0;
+    const andar = no => [...no.childNodes].forEach(n => {
+      if (n.nodeType === 1) return andar(n);
+      if (n.nodeType !== 3) return;
+      let t = n.textContent;
+      const pont = t.match(/^[.,!?;:…]+/), antes = n.previousSibling;
+      if (pont && antes && antes.nodeType === 1) {
+        const ult = [...antes.querySelectorAll('.p-w')].pop();
+        if (ult) { ult.textContent += pont[0]; t = t.slice(pont[0].length); }
+      }
+      const frag = document.createDocumentFragment();
+      t.split(/(\s+)/).forEach(p => {
+        if (!p) return;
+        if (/^\s+$/.test(p)) return frag.append(' ');
+        const m = document.createElement('span'), w = document.createElement('span');
+        m.className = 'p-m'; w.className = 'p-w'; w.style.setProperty('--i', i++); w.textContent = p;
+        m.append(w); frag.append(m);
+      });
+      n.replaceWith(frag);
+    });
+    andar(el);
+    el.classList.add('p-dividido');
+  };
+  const h1 = document.querySelector('h1');
+  if (h1) dividir(h1);
+  const h2s = $$('main h2');
+  h2s.forEach(dividir);
+
+  /* Entrada do topo em sequência */
+  $$('[data-h]').forEach((el, i) => el.style.setProperty('--hd', `${i * 110 + 380}ms`));
+
+  /* Revelar ao rolar */
+  const TXT = 'main .lead, .p-eyebrow, .card, .plano, .lista li, .passo, .info>div, .duvidas details, .grupo, .resumo, .perg>div, .abas, .final p, .caixa .btn, .combo p, .combo b, .combo .btn, .quiz #enviar';
+  const IMG = '.faixa>img, .fotos img, .quiz img, .combo>img';
+  const alvos = [];
+  const marcar = (sel, cls) => $$(sel).forEach(el => {
+    if (el.closest('[data-heroi]') || el.classList.contains('p-r')) return;
+    el.classList.add(cls); alvos.push(el);
+  });
+  marcar(TXT, 'p-r');
+  marcar(IMG, 'p-ri');
+  alvos.forEach(el => {
+    const irmaos = [...el.parentElement.children].filter(x => alvos.includes(x));
+    el.style.setProperty('--d', `${Math.min(irmaos.indexOf(el), 5) * 90}ms`);
+    /* depois de aparecer, libera o elemento para os efeitos de hover */
+    el.addEventListener('animationend', e => {
+      if (e.target === el && /p-(sobe|abre)/.test(e.animationName)) el.classList.remove('p-r', 'p-ri', 'p-in');
+    });
+  });
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('p-in'); io.unobserve(e.target); }
+  }), { rootMargin: '0px 0px -8% 0px', threshold: .12 });
+  [...alvos, ...h2s].forEach(el => io.observe(el));
+
+  /* Cortina com a marca */
+  const cortina = document.createElement('div');
+  cortina.className = 'p-intro';
+  cortina.setAttribute('aria-hidden', 'true');
+  cortina.innerHTML = '<div class="p-intro-m"><div class="logo"></div></div><i></i>';
+  const logo = document.querySelector('.logo');
+  if (logo) cortina.querySelector('.logo').innerHTML = logo.innerHTML;
+  document.body.append(cortina);
+  /* o nome cresce até o tamanho pedido, mas nunca passa de 80% da largura da tela */
+  const caixa = cortina.querySelector('.p-intro-m');
+  const alvo = parseFloat(getComputedStyle(H).getPropertyValue('--p-intro-escala')) || 1.8;
+  const ajustar = () => {
+    if (!caixa.isConnected || !caixa.offsetWidth) return;
+    /* usa a menor largura informada: janela, página, área visível e tela do aparelho */
+    const largura = Math.min(...[innerWidth, H.clientWidth, cortina.clientWidth, visualViewport && visualViewport.width, screen.width].filter(n => n > 0));
+    const escala = Math.max(.5, Math.min(alvo, (largura * .78) / caixa.offsetWidth));
+    caixa.style.scale = escala.toFixed(3);
+    cortina.querySelector('i').style.top = `calc(50% + ${Math.round(caixa.offsetHeight * escala / 2 + 14)}px)`;
+  };
+  ajustar();
+  /* mede de novo quando a fonte carrega ou a tela muda de tamanho */
+  if (window.ResizeObserver) { const ro = new ResizeObserver(ajustar); ro.observe(caixa); ro.observe(cortina); }
+  if (document.fonts) document.fonts.ready.then(ajustar);
+  addEventListener('resize', ajustar);
+  requestAnimationFrame(() => requestAnimationFrame(() => cortina.classList.add('p-a')));
+  setTimeout(() => { H.classList.add('p-pronto'); cortina.classList.add('p-sai'); }, 1050);
+  setTimeout(() => cortina.remove(), 2200);
+
+  if (!fino) return;
+
+  /* Cursor personalizado */
+  const ponto = document.createElement('div'), anel = document.createElement('div');
+  ponto.className = 'p-cursor'; anel.className = 'p-anel';
+  document.body.append(anel, ponto);
+  H.classList.add('p-cur', 'p-fora');
+  let x = 0, y = 0, ax = 0, ay = 0, viu = false;
+  addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    x = e.clientX; y = e.clientY;
+    if (!viu) { ax = x; ay = y; viu = true; }
+    H.classList.remove('p-fora');
+    ponto.style.translate = `${x}px ${y}px`;
+    H.classList.toggle('p-sobre', !!e.target.closest('a, button, summary'));
+    const c = e.target.closest('.card, .plano, .item, .grupo');
+    if (c) {
+      const r = c.getBoundingClientRect();
+      c.style.setProperty('--mx', `${e.clientX - r.left}px`);
+      c.style.setProperty('--my', `${e.clientY - r.top}px`);
+    }
+  }, { passive: true });
+  H.addEventListener('mouseleave', () => H.classList.add('p-fora'));
+  const seguir = () => {
+    ax += (x - ax) * .18; ay += (y - ay) * .18;
+    anel.style.translate = `${ax.toFixed(1)}px ${ay.toFixed(1)}px`;
+    requestAnimationFrame(seguir);
+  };
+  seguir();
+
+  /* Botões magnéticos */
+  $$('.btn, .zap').forEach(b => {
+    let r = null;
+    b.addEventListener('pointerenter', () => { r = b.getBoundingClientRect(); });
+    b.addEventListener('pointermove', e => {
+      if (!r) return;
+      b.style.translate = `${((e.clientX - r.left - r.width / 2) * .22).toFixed(1)}px ${((e.clientY - r.top - r.height / 2) * .32).toFixed(1)}px`;
+    });
+    b.addEventListener('pointerleave', () => { b.style.translate = ''; r = null; });
+  });
+})();
+</script><!--/premium-->
+</body>
+</html>
